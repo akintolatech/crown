@@ -1,0 +1,447 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="x-icon" href="{% static 'img/logo.png' %}" rel="icon" />
+    <title>Live Streaming - Discover</title>
+    <link type="text/css" href="{% static 'styles/root.css' %}" rel="stylesheet"/>
+    <link type="text/css" href="{% static 'styles/style.css' %}" rel="stylesheet"/>
+    <link type="text/css" href="{% static 'styles/website.css' %}" rel="stylesheet"/>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-left">
+
+        <div class="logo">
+            <img src="{% static 'img/logo.png' %}" />
+        </div>
+        
+        <h3 style="margin-inline:8px; color: var(--primary);">CROWN</h3>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+        <div class="search-box">
+            <!-- <span>⌕</span> -->
+            <input type="text" placeholder="Search">
+        </div>
+
+        <!-- <a href="#" class="nav-item">
+            <span class="nav-icon">👍</span>
+            <span>For You</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">♧</span>
+            <span>Following</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">⌕</span>
+            <span>Explore</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">☏</span>
+            <span>Chats</span>
+        </a> -->
+
+    </nav>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="header-right">
+
+        <div class="balance">
+            <!-- <span>Crowns</span> -->
+            <span class="coin"></span>
+            <span>134</span>
+            <span class="add-coin">+</span>
+        </div>
+
+        <div class="profile-button"><img src="{% static 'img/user.jpg' %}" /></div>
+
+        <a href="#" class="sign-in">
+            <!-- <span>⇥</span> -->
+            Sign in
+        </a>
+
+    </div>
+
+</header>
+
+
+{% if not request.user.is_authenticated %}
+
+<!-- AUTHENTICATION BACKDROP -->
+<div class="auth-backdrop" id="authBackdrop">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <img src="{% static 'img/logo.png' %}" alt="Crown">
+        </div>
+
+        <h2>Welcome to Crown</h2>
+
+        <p class="auth-description">
+            Sign in to discover creators, join live streams
+            and connect with your favourite people.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <div class="password-label">
+                    <label for="password">Password</label>
+                    <a href="#">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign in
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <span></span>
+            <p>OR CONTINUE WITH</p>
+            <span></span>
+        </div>
+
+        <div class="oauth-buttons">
+
+            <a href="#" class="oauth-button">
+                <img src="{% static 'img/google.png' %}" alt="">
+                Google
+            </a>
+
+            <a href="#" class="oauth-button">
+                <img src="{% static 'img/facebook.png' %}" alt="">
+                Facebook
+            </a>
+
+        </div>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="#">Create account</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <h2 class="section-title">Recommended for you</h2>
+
+    <div class="stream-grid">
+
+
+        <!-- CARD 1 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉</span>
+                <!-- <span>VS</span> -->
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">💲 🌟 Shining star ⭐</div>
+                        <div class="user-tag">Top Creator</div>
+                    </div>
+                </div>
+
+                <!-- <div class="followers">♥ 1.7M</div> -->
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 14</span>
+                <span>VS</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">🎀 ♡ Starlight ♡ 🎀</div>
+                        <div class="user-tag">Live Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 1.6M</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 18</span>
+                <span>VS</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Gina 🌙</div>
+                        <div class="user-tag">Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 5.5M</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 4 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 7</span>
+                <span>♧</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Lisa</div>
+                        <div class="user-tag">Brutal</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 712.2K</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 5 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 12</span>
+                <span>VS</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Beautiful Girl</div>
+                        <div class="user-tag">Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 890K</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 6 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 7</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Merry Christmas 🎄</div>
+                        <div class="user-tag">Live Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 1.2M</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 7 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 7</span>
+                <span>VS</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Beauty Queen</div>
+                        <div class="user-tag">Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 920K</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 8 -->
+
+        <div class="stream-card">
+
+            <img class="main-image"
+                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"
+                 alt="Streamer">
+
+            <div class="stream-stats">
+                <span>◉ 10</span>
+                <span>VS</span>
+            </div>
+
+            <div class="stream-info">
+
+                <div class="stream-user">
+                    <img class="avatar"
+                         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100"
+                         alt="">
+
+                    <div class="user-details">
+                        <div class="username">Asian Star ✨</div>
+                        <div class="user-tag">Popular Creator</div>
+                    </div>
+                </div>
+
+                <div class="followers">♥ 2.1M</div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+</body>
+</html>

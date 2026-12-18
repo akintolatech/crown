@@ -1,0 +1,364 @@
+{% load static %}
+<!DOCTYPE html><html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} </title>
+    
+    
+    <link type="text/css" href="styles.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link type="text/css" href="{% static 'styles/dashboard_v1.css' %}" rel="stylesheet" />
+      <!-- Dasboard v1.0 Beta -->
+    <link type="text/css" href="{% static 'styles/dashboardv1.0.css' %}" rel="stylesheet" >
+    <link type="text/css" href="{% static 'styles/table.css' %}" rel="stylesheet" />
+    <link type="x-icon" href="{% static 'img/logo.png'%}" rel="icon" />
+
+    {% block styles %}
+    <link type="text/css" href="{% static 'styles/table.css' %}" rel="stylesheet" />
+    {% endblock %}
+
+</head>
+<body>
+    <nav>
+        <div class="logo-name">
+            <div class="logo-image">
+                <span style="font-size: 40px; color: var(--primary-color);"><i class="ri-dashboard-line"></i></span>
+            </div>
+            <span class="logo_name">Dashboard</span>
+        </div>
+
+        <div class="menu-items">
+             <ul class="nav-links">
+
+            <li>
+                <a href="{% url 'dashboard' %}">
+                    <i class="ri-dashboard-line"></i>
+                    <span class="link-name">Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'package:packages' %}">
+                    <i class="ri-dashboard-line"></i>
+                    <span class="link-name">Packages</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'deposits:make_deposit' %}">
+                    <i class="ri-dashboard-line"></i>
+                    <span class="link-name">Deposits</span>
+                </a>
+            </li>
+
+            <!-- DROPDOWN MENU -->
+            <li class="has-submenu">
+                <a href="#" class="submenu-toggle">
+                    <div style="display:flex;align-items:center;">
+                        <i class="ri-pie-chart-line"></i>
+                        <span class="link-name">Finances</span>
+                    </div>
+                    <i class="ri-arrow-down-s-line submenu-arrow"></i>
+                </a>
+
+                <ul class="submenu">
+                    <li>
+                        <a href="#">
+                            <i class="ri-line-chart-line"></i>
+                            <span class="link-name">Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-bar-chart-line"></i>
+                            <span class="link-name">Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-pie-chart-2-line"></i>
+                            <span class="link-name">Statistics</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                <a href="#" class="submenu-toggle">
+                    <div style="display:flex;align-items:center;">
+                        <i class="ri-pie-chart-line"></i>
+                        <span class="link-name">History</span>
+                    </div>
+                    <i class="ri-arrow-down-s-line submenu-arrow"></i>
+                </a>
+
+                <ul class="submenu">
+                    <li>
+                        <a href="#">
+                            <i class="ri-line-chart-line"></i>
+                            <span class="link-name">Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-bar-chart-line"></i>
+                            <span class="link-name">Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-pie-chart-2-line"></i>
+                            <span class="link-name">Statistics</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+
+            <li class="has-submenu">
+                <a href="#" class="submenu-toggle">
+                    <div style="display:flex;align-items:center;">
+                        <i class="ri-pie-chart-line"></i>
+                        <span class="link-name">Whatsapp</span>
+                    </div>
+                    <i class="ri-arrow-down-s-line submenu-arrow"></i>
+                </a>
+
+                <ul class="submenu">
+                    <li>
+                        <a href="#">
+                            <i class="ri-line-chart-line"></i>
+                            <span class="link-name">Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-bar-chart-line"></i>
+                            <span class="link-name">Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-pie-chart-2-line"></i>
+                            <span class="link-name">Statistics</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+            <li class="has-submenu">
+                <a href="#" class="submenu-toggle">
+                    <div style="display:flex;align-items:center;">
+                        <i class="ri-pie-chart-line"></i>
+                        <span class="link-name">Loans</span>
+                    </div>
+                    <i class="ri-arrow-down-s-line submenu-arrow"></i>
+                </a>
+
+                <ul class="submenu">
+                    <li>
+                        <a href="#">
+                            <i class="ri-line-chart-line"></i>
+                            <span class="link-name">Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-bar-chart-line"></i>
+                            <span class="link-name">Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-pie-chart-2-line"></i>
+                            <span class="link-name">Statistics</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+             <li>
+                <a href="{% url 'dashboard' %}">
+                    <i class="ri-dashboard-line"></i>
+                    <span class="link-name">Product Review</span>
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#">
+                    <i class="ri-settings-line"></i>
+                    <span class="link-name">Settings</span>
+                </a>
+            </li>
+
+          
+
+
+            <ul class="logout-mode">
+                <li>
+                    <a href="#">
+                        <i class="ri-logout-box-line"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
+                </li>
+                <li class="mode">
+                    <a href="#">
+                        <i class="ri-moon-line"></i>
+                        <span class="link-name">Dark Mode</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+        <div class="top">
+            <i class="ri-menu-line sidebar-toggle"></i>
+            <!-- <div class="search-box">
+                <i class="ri-search-line"></i>
+                <input type="text" placeholder="Search here...">
+            </div> -->
+            <div class="dropdown">
+                <a href="{% url 'profile' %}">
+                    <img src="{% if request.user.profile.photo %} {{ request.user.profile.photo.url }} {% else %} {% static 'img/user.jpg' %} {% endif %}" alt="profile" style="border-radius: 50%; width:46px; height: 46px ; cursor: pointer;" onclick="toggleDropdown()" />
+                </a>
+
+                <!-- <img src="https://picsum.photos/40" alt="profile" style="border-radius: 50%; cursor: pointer;" onclick="toggleDropdown()"> -->
+                <div class="dropdown-content" id="myDropdown">
+                    <a href="#">Profile</a>
+                    <a href="#">Settings</a>
+                    <a href="#">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-content">
+
+
+            <div id="messagesContainer">
+                {% if messages %}
+                    {% for message in messages %}   
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            {% block content %}
+
+            {% endblock%}
+            
+       
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <h2 style="margin-bottom: 20px;">User Profile</h2>
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <img src="https://picsum.photos/80" alt="profile" style="border-radius: 50%; margin-right: 20px;">
+                <div>
+                    <h3>John Doe</h3>
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p><strong>Email:</strong> john@example.com</p>
+                <p><strong>Phone:</strong> +1 234 567 890</p>
+                <p><strong>Location:</strong> New York, USA</p>
+            </div>
+            <button style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                Edit Profile
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const body = document.querySelector("body");
+        const nav = document.querySelector("nav");
+        const modeToggle = document.querySelector(".mode");
+        const sidebarToggle = document.querySelector(".sidebar-toggle");
+        const searchBox = document.querySelector(".search-box");
+
+        // Submenu toggle
+        document.querySelectorAll(".submenu-toggle").forEach(toggle => {
+       
+            toggle.addEventListener("click", (e) => {
+                e.preventDefault();
+                toggle.parentElement.classList.toggle("open");
+            });
+
+        });
+
+        // Sidebar toggle
+        sidebarToggle.addEventListener("click", () => {
+            nav.classList.toggle("close");
+        });
+
+        // Dark mode toggle
+        modeToggle.addEventListener("click", () => {
+            body.classList.toggle("dark");
+        });
+
+        // Dropdown
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+
+
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown img')) {
+                const dropdowns = document.getElementsByClassName("dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        // Modal
+        const modal = document.getElementById("myModal");
+
+        function openModal() {
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+
+</body>
+</html>
