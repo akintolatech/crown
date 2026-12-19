@@ -26,7 +26,7 @@ urlpatterns = [
     path('', include("website.urls")),
     path('api/auth/', include('account.urls')),
     path('api/explore/', include('explore.urls')),
-    path('administration/', include('administration.urls')),
+    # path('administration/', include('administration.urls')),
 ]
 
 

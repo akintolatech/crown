@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'corsheaders',
-    "administration.apps.AdministrationConfig",
+    # "administration.apps.AdministrationConfig",
     "website.apps.WebsiteConfig"
 ]
 
@@ -150,7 +150,7 @@ SIMPLE_JWT = {
 
 
 # Email (DEV)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 LOGIN_REDIRECT_URL = 'website:index'
 LOGOUT_REDIRECT_URL = '/'
 LOGIN_URL = 'login'
