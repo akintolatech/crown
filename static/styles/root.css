@@ -6,8 +6,9 @@
     color-scheme: light dark;
 
     /* BRAND COLORS */
-    --primary: #f32183;
-    --primary-hover: #df1472;
+    --primary: #FF2B65;
+    --secondary: #f70043;
+    --primary-hover: #FF5E8A;
 
     /* BACKGROUNDS */
     --background: #ffffff;
@@ -58,7 +59,7 @@
     --avatar-border: rgba(255, 255, 255, .5);
 
     /* BUTTONS */
-    --button-gradient: linear-gradient(100deg, #fa456d, #e90096);
+    --button-gradient: linear-gradient(100deg, var(--primary), var(--primary-hover));
     --button-text: #ffffff;
 
     /* TRANSITIONS */
@@ -124,7 +125,7 @@
         --avatar-border: rgba(255, 255, 255, .6);
 
         /* BUTTONS */
-        --button-gradient: linear-gradient(100deg, #fa456d, #e90096);
+        --button-gradient: linear-gradient(100deg, var(--primary), var(--primary-hover));
         --button-text: #ffffff;
     }
 }

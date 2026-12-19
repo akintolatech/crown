@@ -149,9 +149,14 @@
 .profile-button {
     width: 43px;
     height: 43px;
-    border-radius: 50%;
-    clip-path: circle();
+    /* border-radius: 50%; */
+    /* clip-path: circle(); */
     background: var(--profile-background);
+    cursor: pointer;
+}
+
+.profile-button img {
+    border-radius: 50%;
 }
 
 .sign-in {

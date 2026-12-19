@@ -1,17 +1,4 @@
-:root {
-    --pry-color: #003151;
-    --light: #e9f6ff;
-    --secondary: #b1dff3;
-    --dark: #0B2B3F;
-    --radius: 24px;
-    --red-accent: #ff0000;
-    --border-gray: #e0e0e0;
-    --text-gray: #666;
-    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    --h1-fontsize: 2.2rem;
-    --h1-fontsize-mobile: 1.7rem;
 
-}
 
 /* Thin */
 @font-face {
@@ -93,7 +80,6 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
     background: var(--background);
     color: var(--text);
     transition:
