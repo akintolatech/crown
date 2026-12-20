@@ -18,7 +18,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from .serializers import ProfileSerializer
 
-
+from django.core.mail import EmailMultiAlternatives
 
 class ProfileView(APIView):
 
@@ -49,12 +49,99 @@ class RequestOTPView(APIView):
             otp=otp
         )
 
-        send_mail(
-            'Your Login Code',
-            f'Your OTP is {otp}',
-            'noreply@streamapp.com',
-            [email],
+
+        subject = "Your CROWN Login Code"
+
+        html_content = f"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Your Login Code</title>
+        </head>
+
+        <body style="
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        ">
+
+            <div style="
+                max-width: 480px;
+                margin: auto;
+                background: #ffffff;
+                border-radius: 12px;
+                padding: 35px 25px;
+                text-align: center;
+            ">
+
+                <h1 style="
+                    color: #f32183;
+                    font-size: 28px;
+                    margin-bottom: 25px;
+                ">CROWN</h1>
+
+                <h2 style="color: #222222;">
+                    Verify Your Email
+                </h2>
+
+                <p style="
+                    color: #666666;
+                    font-size: 15px;
+                    line-height: 1.6;
+                ">
+                    Use the verification code below to complete your login.
+                </p>
+
+                <div style="
+                    background: #fff0f6;
+                    color: #f32183;
+                    font-size: 32px;
+                    font-weight: bold;
+                    letter-spacing: 8px;
+                    padding: 20px;
+                    margin: 25px 0;
+                    border-radius: 8px;
+                ">
+                    {otp}
+                </div>
+
+                <p style="color: #777777; font-size: 14px;">
+                    This code is valid for a limited time.
+                    Do not share it with anyone.
+                </p>
+
+                <hr style="
+                    border: none;
+                    border-top: 1px solid #eeeeee;
+                    margin: 30px 0 20px;
+                ">
+
+                <p style="color: #999999; font-size: 12px;">
+                    If you did not request this code, you can safely ignore this email.
+                </p>
+
+                <p style="color: #999999; font-size: 12px;">
+                    &copy; 2026 CROWN. All rights reserved.
+                </p>
+
+            </div>
+
+        </body>
+        </html>
+        """
+
+        email = EmailMultiAlternatives(
+            subject=subject,
+            body=f"Your CROWN verification code is {otp}. Do not share it with anyone.",
+            from_email="noreply@streamapp.com",
+            to=[email],
         )
+
+        email.attach_alternative(html_content, "text/html")
+        email.send()
 
         return Response({"message": "OTP sent"})
 
